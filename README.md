@@ -1,10 +1,16 @@
 # Tyler Rodgers
 
-I work in data center operations as a critical environment technician. My independent engineering work centers on **Barndoor**, a self-hosted Linux platform for public websites, applications, and monitoring. I design the service checks, deploy changes, and test recovery on the hardware that runs those services.
+I work in critical environment operations at a data center in San Antonio. My background includes data center work in Santa Clara and contract IT project management for Transit Systems Engineering and Tri-Valley Ice.
+
+**Barndoor** is my ongoing independent computer science project. I built the physical server and continue to develop its Linux software stack. I design the service checks, deploy changes, and test recovery on the hardware that runs those services. I limit what the public dashboards expose and keep consequential changes under human review.
 
 I enjoy teaching people who are still getting comfortable with computers. I like to start with a task they want to do and let them take the keyboard. Working through the decisions together gives them a chance to ask questions and practice an approach they can use on their own.
 
 [Engineering portfolio](https://tylerrodgers.space/) · [Platform architecture](https://tylerrodgers.space/barndoor/) · [Build log](https://tylerrodgers.space/build-log/) · [LinkedIn](https://www.linkedin.com/in/tilhr/)
+
+## Planning for CAD continuity at an Oakland engineering office
+
+As contract IT Project Manager for Transit Systems Engineering, I planned the network and workstation setup for the Oakland office’s transition to on-site work. Engineers needed to run computer-aided design (CAD) software and collaborate on shared projects at the same time. The design requirement was to keep that work moving through a cloud service outage without interrupting the team.
 
 <a name="reliability-decisions-across-a-monitoring-platform"></a>
 
