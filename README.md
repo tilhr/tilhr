@@ -1,51 +1,44 @@
 # Tyler Rodgers
 
-I’m a datacenter technician and the builder behind **Barndoor**, my self-hosted infrastructure platform. The part I enjoy most is figuring out what an operator can trust when something goes wrong. Barndoor gives me a place to test that question on physical hardware, in deployment tooling, and during actual restore drills.
+I work in datacenter operations. Outside work, I design and operate **Barndoor**, a personal infrastructure platform that runs public websites, Discord applications, and monitoring on bare-metal Linux. I’m interested in leading infrastructure teams responsible for change management, incident response, and recovery.
 
-[Engineering portfolio](https://tylerrodgers.space/) · [Platform architecture](https://tylerrodgers.space/barndoor/) · [Engineering build log](https://tylerrodgers.space/build-log/)
+The operating question I keep coming back to is what the next person on shift needs to know. If a service looks down, which check should they trust? If a rollout passes, what has it actually proved? These are three decisions I’ve worked through on Barndoor.
 
-## Featured case study · A network operations center I tested at the touchscreen
+[LinkedIn](https://www.linkedin.com/in/tilhr/) · [Engineering portfolio](https://tylerrodgers.space/) · [Public build log](https://tylerrodgers.space/build-log/)
 
-I built a Raspberry Pi 5 appliance that puts host health, UPS readings, and recent events on a seven-inch, 800×480 touchscreen. The Pi runs the operator display. The main server runs the services it monitors.
+## Reliability decisions across a monitoring platform
 
-**The fault.** During bring-up, the Pi registered duplicate display and touch devices. I traced the duplication to automatic panel detection and a manual overlay both claiming the same hardware. I kept automatic detection, removed the redundant overlay, and added a diagnostic check for the expected device count.
+The operations dashboard reported a service down because its registry entry pointed to the wrong backend check. I corrected the mapping. That incident exposed a broader problem. A responder had to work out whether a warning described a live failure, an old event, or a fault in the monitoring itself.
 
-**How I accepted the fix.** I rebooted the appliance and checked for one active panel and one touchscreen. Then I operated the dashboard by touch, checked thermals, and verified the 30-second hardware watchdog. Those tests answer a question a desktop screenshot can’t answer. *After a reboot, can I walk up to the panel and use it?*
+I moved the distinction between active and resolved events into one shared rule used by the dashboard, Discord operations tools, and platform APIs. I also set a higher bar for declaring recovery. A green backup status requires a recent backup, successful verification, and a passing restore drill. A later successful drill can resolve a failed attempt while preserving both in the incident history.
 
-The wallboard also had to make repeated events readable on a small screen. It groups adjacent matching events within five minutes and displays their count. Different severities stay separate, and the original event history remains available. [July 25–26 build notes](https://tylerrodgers.space/build-log/)
+At the July 8 release checkpoint, **all 15 monitored services passed their checks**, the deployed dashboard matched its reviewed source, and the public interface and API passed their smoke tests. An operator investigating a red indicator can trace it to its check. Someone reviewing a green recovery result can see which restore drill earned it. [June 29–July 8 engineering log](https://tylerrodgers.space/build-log/)
 
-## Recovery engineering · When should a backup turn green?
+## Change management on a shared public host
 
-A backup job can finish successfully while the operator still has no proof the data will restore. I made Barndoor’s recovery status depend on three pieces of evidence. The backup must be recent, verification must pass, and a restore drill must succeed. A newer successful drill can resolve an earlier failure while the failed attempt stays in the history.
+Launching a new site put several existing sites in the scope of one change. They shared a host and a reverse proxy. I wrote release criteria for the sites already serving traffic as well as the one I was launching. I checked the public routes over HTTPS, tested that redirects preserved the requested path, and confirmed the existing sites stayed online while Caddy reloaded its certificates.
 
-I applied that distinction to operations tooling as well. Maintenance checks now surface blocking restart, readiness, and final-health failures. An operator can look at the recovery record and see **which check earned the green indicator**. [Recovery model](https://tylerrodgers.space/barndoor/) · [June 29 build notes](https://tylerrodgers.space/build-log/)
+A later change introduced a new public product identity and raised a different question. How much infrastructure actually needed to change? I kept Barndoor as the runtime name and limited the rollout to the public site. On August 16, **seven public routes passed acceptance**. The deployed files matched reviewed source, canonical redirects worked, and access restrictions held. DNS, proxy configuration, and running services needed no changes for that release.
 
-## More engineering case studies
+Those checks answered two distinct questions for the release decision. File comparison established what shipped. Requests against the public site established what a visitor could reach. [July 10 launch and August 16 release record](https://tylerrodgers.space/build-log/)
 
-| Project | Engineering decision | What I checked |
-| --- | --- | --- |
-| **Authenticated edge telemetry** | A Pi Zero sends signed health reports. Report age is part of the health decision, so an old healthy reading expires. | Synthetic tests exercise healthy, stale, outage, malformed-report, and recovery cases without taking the live node offline. |
-| **UPS monitoring** | I used Network UPS Tools to distinguish an ongoing power condition from a change that deserves an event. | Operators can trace loss and restoration of power while the dashboard continues to show the current UPS reading. |
-| **Shipping a public site from bare metal** | I launched Barndoor Labs through Caddy and later reconciled the public site with its reviewed source. | At launch I checked HTTPS, redirects, and existing sites. In August I verified seven public routes and that the deployed files matched source. |
-| **One health model for several consoles** | The dashboard, Discord tools, and operator scripts share service checks and distinguish active incidents from resolved ones. | At the July 8 release checkpoint, the deployed dashboard matched the repository and all **15 monitored services** passed their checks. |
-| **Offline knowledge retrieval** | I built Chronicle to retrieve project decisions with their sources and make conflicting or stale evidence visible. | Its companion review workflow rejects mismatched context and altered manifests. A generated answer still needs human review before it enters maintained notes. |
-| **Operator tooling across Linux and Windows** | I standardized how nested Bash, Python, Node, and PowerShell checks report a warning, failure, or skipped step. | I tested PowerShell 7 and Windows PowerShell 5.1, including forced-color and color-free output, and checked file hashes and rollback copies. |
+## Human review for AI-assisted operations
 
-[Platform and hardware](https://tylerrodgers.space/barndoor/) · [Dated test and release notes](https://tylerrodgers.space/build-log/) · [Current engineering work](https://tylerrodgers.space/now/)
+A repository records what was approved. A live check records what was running at a particular moment. An operator’s note may explain why the two differ. Combining them into one confident answer would hide a disagreement that matters during an incident.
 
-## Haystack on Barndoor
+I built **Chronicle**, an offline tool for retrieving project decisions with citations. It preserves the source of each claim and surfaces stale, conflicting, or missing evidence. I then designed the handoff for proposed changes. Each proposal is tied to a source revision and a defined scope. A person decides whether a verified result belongs in the maintained record.
 
-Haystack is a Discord app for paper trading. It runs on Barndoor, my self-hosted infrastructure project. Each Discord server has its own simulated portfolios and leaderboard. I maintain a public documentation site where users can look up commands, understand the simulation, and find the app’s data policies.
+The August 2 release rejected proposals based on outdated revisions, altered manifests, and actions outside the approved scope. That gave me a practical division of responsibility. Repetitive evidence gathering can be automated. Accepting a change to the operating record has an identifiable human decision point. [August 2 design and release notes](https://tylerrodgers.space/build-log/)
 
-| Explore | What you can inspect |
+## Field engineering and selected work
+
+| Project | Decision and evidence |
 | --- | --- |
-| [Haystack project](https://github.com/tilhr/haystack) | User documentation, product scope, and links to the app |
-| [Page validation](https://github.com/tilhr/haystack/blob/main/scripts/validate_pages.py) | The Python checks behind the documentation site |
-| [GitHub Actions workflow](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) | How the repository runs those checks |
-| [Project website](https://tm44.link/haystack) | The public entry point for Discord users |
+| **Edge monitoring** | A remote Pi’s last healthy report can outlive its connection. I made report age part of the health decision and tested stale data, outages, partial failures, and recovery offline. I documented the diagnostic and recovery sequence for the next operator. |
+| **Touchscreen operations console** | I traced duplicate display and touch devices to two configuration paths claiming the same hardware. After a reboot I verified one panel, one touch device, and a working watchdog, then operated the console by touch. |
+| **Power monitoring** | I separated the current UPS reading from events such as power loss and restoration. The operator can reconstruct the sequence of an outage without sifting through repeated readings. |
+| **Cross-platform operator tools** | I standardized how nested Linux and Windows checks report warnings, failures, and skipped steps. I verified the behavior in PowerShell 7 and Windows PowerShell 5.1, including color-free output and rollback copies. |
+| **Haystack** | I run a Discord paper-trading app on Barndoor. Each server has separate simulated portfolios and a leaderboard. Its public documentation has automated page checks. [Project](https://github.com/tilhr/haystack) · [Validation code](https://github.com/tilhr/haystack/blob/main/scripts/validate_pages.py) · [Workflow](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) |
+| **Earlier software work** | My C++ coursework covers data structures. A team-built web calculator preserves the requirements, wireframes, implementation, and a later bug fix. [Learn-Cpp](https://github.com/tilhr/Learn-Cpp) · [Calculator repair](https://github.com/tilhr/Tip-Calculator/pull/1) |
 
-## Earlier work
-
-[Learn-Cpp](https://github.com/tilhr/Learn-Cpp) collects my data structures coursework. [Tip Calculator](https://github.com/tilhr/Tip-Calculator) preserves a team web project, including its requirements, wireframes, and implementation.
-
-[Engineering portfolio](https://tylerrodgers.space/) · [Build log](https://tylerrodgers.space/build-log/) · [Project links](https://tm44.link)
+[Platform architecture](https://tylerrodgers.space/barndoor/) · [Dated engineering notes](https://tylerrodgers.space/build-log/) · [Current work](https://tylerrodgers.space/now/)
