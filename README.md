@@ -2,6 +2,8 @@
 
 I work in data center operations as a critical environment technician. My independent engineering work centers on **Barndoor**, a self-hosted Linux platform for public websites, applications, and monitoring. I design the service checks, deploy changes, and test recovery on the hardware that runs those services.
 
+I enjoy teaching people who are still getting comfortable with computers. I like to start with a task they want to do and let them take the keyboard. Working through the decisions together gives them a chance to ask questions and practice an approach they can use on their own.
+
 [Engineering portfolio](https://tylerrodgers.space/) · [Platform architecture](https://tylerrodgers.space/barndoor/) · [Build log](https://tylerrodgers.space/build-log/) · [LinkedIn](https://www.linkedin.com/in/tilhr/)
 
 <a name="reliability-decisions-across-a-monitoring-platform"></a>
@@ -34,7 +36,7 @@ A companion review workflow binds each proposed change to a Git revision and an 
 
 | Project | Implementation and validation |
 | --- | --- |
-| Edge monitoring | Applied freshness checks to authenticated Raspberry Pi reports. Offline tests verified the transition from healthy to stale, the response to a prolonged outage, and recovery when reporting resumed. |
+| Edge monitoring | Applied freshness checks to authenticated Raspberry Pi reports. Tested stale readings, outages, and recovery offline. I also wrote a runbook so another operator can trace a stale reading through the logs, restore reporting, or roll back a change. [Runbook overview](https://tylerrodgers.space/build-log/) |
 | Operator console | Deployed an 800 × 480 Raspberry Pi 5 wallboard for service and power telemetry. Verified touch input on the physical display after reboot and checked the hardware watchdog. |
 | UPS monitoring | Separated live power readings from power-loss and restoration events so an operator can reconstruct an outage from the event history. |
 | Cross-platform tooling | Standardized status reporting across Bash, Python, Node.js, and PowerShell checks. Validated color and plain-text output in PowerShell 7 and Windows PowerShell 5.1. |
