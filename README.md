@@ -1,6 +1,6 @@
 # Tyler Rodgers
 
-I’m a datacenter technician. Outside work, I run **Barndoor**, a home lab where I host a few websites and Discord apps. I keep a build log so I can come back to a change months later and remember what broke, what I tried, and how I checked the fix.
+I’m a critical environment technician. Outside work, **Barndoor** is my ongoing computer science project. I built the physical server and continue to develop the software stack that runs on it, from Linux services and monitoring to Discord applications. I practice ethical engineering by limiting what public dashboards expose and keeping an operator in control of consequential changes.
 
 [LinkedIn](https://www.linkedin.com/in/tilhr/) · [Engineering portfolio](https://tylerrodgers.space/) · [Public build log](https://tylerrodgers.space/build-log/)
 
