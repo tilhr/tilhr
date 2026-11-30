@@ -17,4 +17,4 @@ Haystack is a Discord app for paper trading. It runs on Barndoor, my self-hosted
 
 [Learn-Cpp](https://github.com/tilhr/Learn-Cpp) collects my data structures coursework. [Tip Calculator](https://github.com/tilhr/Tip-Calculator) preserves a team web project, including its requirements, wireframes, and implementation.
 
-[Project links](https://tm44.link)
+[Engineering portfolio](https://tylerrodgers.space/) · [Build log](https://tylerrodgers.space/build-log/) · [Project links](https://tm44.link)
