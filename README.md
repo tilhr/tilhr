@@ -8,6 +8,8 @@ I’m a critical environment technician working in data center operations in San
 
 I design the service checks, deploy changes, and test recovery on the hardware that runs those services. I limit what the public dashboards expose and keep consequential changes under human review.
 
+[Barndoor case studies](#service-health-and-verified-recovery) · [Haystack user guide](https://tilhr.github.io/haystack/)
+
 [Engineering portfolio](https://tylerrodgers.space/) · [Platform architecture](https://tylerrodgers.space/barndoor/) · [Build log](https://tylerrodgers.space/build-log/) · [LinkedIn](https://www.linkedin.com/in/tilhr/)
 
 <a name="reliability-decisions-across-a-monitoring-platform"></a>
