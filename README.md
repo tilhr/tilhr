@@ -1,38 +1,43 @@
 # Tyler Rodgers
 
-I’m a datacenter technician. Outside work, I run **Barndoor**, a home lab where I host a few websites and Discord apps. I keep a build log so I can come back to a change months later and remember what broke, what I tried, and how I checked the fix.
+I work in data center operations as a critical environment technician. My independent engineering work centers on **Barndoor**, a self-hosted Linux platform for public websites, applications, and monitoring. I design the service checks, deploy changes, and test recovery on the hardware that runs those services.
 
-[LinkedIn](https://www.linkedin.com/in/tilhr/) · [Engineering portfolio](https://tylerrodgers.space/) · [Public build log](https://tylerrodgers.space/build-log/)
+[Engineering portfolio](https://tylerrodgers.space/) · [Platform architecture](https://tylerrodgers.space/barndoor/) · [Build log](https://tylerrodgers.space/build-log/) · [LinkedIn](https://www.linkedin.com/in/tilhr/)
 
-## Reliability decisions across a monitoring platform
+<a name="reliability-decisions-across-a-monitoring-platform"></a>
 
-One day my dashboard showed a service as down. The service was fine. I’d pointed its dashboard entry at the wrong health check. After fixing the mapping, I looked at a related source of confusion. Old warnings could still look current, depending on which screen I opened. The dashboard, Discord tools, and APIs now use the same rule for deciding whether an event still needs attention.
+## Service health and verified recovery
 
-Backups raised a similar question. A completed job told me I had a backup. To find out whether I could use it, I had to restore it. The recovery view now shows when the backup ran, whether verification passed, and the result of the latest restore drill. If a drill fails, that attempt stays in the history even after a later one succeeds.
+I unified incident reporting across Barndoor’s dashboard, Discord tools, and APIs. Each interface uses the same rule to distinguish active incidents from resolved events. An operator can switch views during an investigation and see the same incident state, with the original events available for review.
 
-On July 8, all 15 monitored services passed their checks and the deployed dashboard matched the copy in Git. The part I wanted to remember was the original mistake. When a service looks down, the monitor is one of the things worth checking. [June 29–July 8 build notes](https://tylerrodgers.space/build-log/)
+I also made recovery status traceable to three checks. The latest backup must be recent, its integrity check must pass, and a restore drill must succeed. The history retains each drill, so an operator can see exactly which restore supports the current status.
 
-## Change management on a shared public host
+At the July 8, 2026 release, **all 15 monitored services passed their health checks**. The public dashboard and API passed their smoke tests, and the deployed dashboard files matched the reviewed Git revision by hash. [Recovery and monitoring release notes](https://tylerrodgers.space/build-log/)
 
-When I added a website to Barndoor, it shared a reverse proxy with sites that people could already visit. That changed my checklist. As well as opening the new site, I checked the existing ones and followed a redirect to see whether it kept the page path. The sites stayed online while Caddy reloaded its certificates.
+<a name="change-management-on-a-shared-public-host"></a>
 
-A later rename was smaller than it first sounded. The public site needed a new identity, but the services could keep their existing names. I kept the change to the site files, compared the deployed copies with Git, and checked seven public routes, their redirects, and the pages meant to stay private. There was no need to restart a service for that release. [July 10 and August 16 build notes](https://tylerrodgers.space/build-log/)
+## Releasing a public site on shared infrastructure
 
-## Human review for AI-assisted operations
+I launched a new HTTPS site on Barndoor while the existing sites continued serving traffic through the same Caddy reverse proxy. On July 10, the six launch pages returned HTTP 200, redirects preserved the requested path, and Caddy reloaded its certificates in place.
 
-I sometimes find three accounts of the same change in my lab. Git has what I intended to ship, a live check shows what was running, and my notes explain what I thought had happened. When they disagree, I want to be able to see where each answer came from.
+For an August 16 update to the site’s public identity, I limited the deployment to the website files. Acceptance covered **seven public routes**, canonical redirects, and access restrictions on private paths. Comparing the deployed files with Git established which revision shipped. Requests to the public URLs confirmed what visitors could reach. The release required no DNS changes or service restarts. [July launch and August release records](https://tylerrodgers.space/build-log/)
 
-That’s why I built **Chronicle**, an offline way to search my project notes and decisions. It gives me the source alongside an answer and flags old or conflicting information. When I use that context to review a proposed change, I check that the proposal still refers to the right revision and files. I tested it with an outdated revision, an altered file manifest, and a change outside the allowed scope. All three were rejected. I still review what goes into my notes. [August 2 build notes](https://tylerrodgers.space/build-log/)
+<a name="human-review-for-ai-assisted-operations"></a>
 
-## Other things I’ve worked on
+## Traceable search for engineering decisions
 
-| Project | What I worked through |
+I released **Chronicle v0.1**, an offline tool for finding past engineering decisions and tracing each result to its source. It distinguishes reviewed Git history, observations from the running system, and operator notes. When records disagree, the search result flags the conflict and keeps the underlying evidence visible.
+
+A companion review workflow binds each proposed change to a Git revision and an approved set of files and commands. The August 2 acceptance tests confirmed that it rejected outdated revisions, altered manifests, and actions outside the approved scope. A human reviewer decides which results enter the maintained documentation. [Chronicle design and acceptance tests](https://tylerrodgers.space/build-log/)
+
+## Selected implementations
+
+| Project | Implementation and validation |
 | --- | --- |
-| Edge monitoring | A Raspberry Pi can stop reporting while its last reading still says “healthy.” I made the age of the reading visible and tested what happens when reports arrive late, stop, or resume. |
-| Touchscreen console | My Pi registered one panel twice. I traced it to two settings claiming the same hardware, rebooted, and checked the display, touch input, and watchdog on the device itself. |
-| Power monitoring | I wanted to be able to look back at an outage and tell when power went out and when it came back. The UPS view shows the current reading and records those transitions separately. |
-| Linux and Windows tools | I worked on making warnings, failures, and skipped checks readable across shell scripts. I checked the output in PowerShell 7 and Windows PowerShell 5.1, including with color turned off. |
-| Haystack | A Discord app I run for paper trading. Each server has its own simulated portfolios and leaderboard. [Discord paper trading guide](https://tilhr.github.io/haystack/) · [Project](https://github.com/tilhr/haystack) · [Page checks](https://github.com/tilhr/haystack/blob/main/scripts/validate_pages.py) · [Workflow](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) |
-| Earlier work | Some C++ data structures coursework and a web calculator I worked on with a team. The calculator repo still has the original wireframes and a later repair. [Learn-Cpp](https://github.com/tilhr/Learn-Cpp) · [Calculator repair](https://github.com/tilhr/Tip-Calculator/pull/1) |
+| Edge monitoring | Applied freshness checks to authenticated Raspberry Pi reports. Offline tests verified the transition from healthy to stale, the response to a prolonged outage, and recovery when reporting resumed. |
+| Operator console | Deployed an 800 × 480 Raspberry Pi 5 wallboard for service and power telemetry. Verified touch input on the physical display after reboot and checked the hardware watchdog. |
+| UPS monitoring | Separated live power readings from power-loss and restoration events so an operator can reconstruct an outage from the event history. |
+| Cross-platform tooling | Standardized status reporting across Bash, Python, Node.js, and PowerShell checks. Validated color and plain-text output in PowerShell 7 and Windows PowerShell 5.1. |
+| Haystack | Built a Discord paper-trading app with separate portfolios and leaderboards for each server. GitHub Actions validates page structure and local links on the public documentation site. [User guide](https://tilhr.github.io/haystack/) · [Repository](https://github.com/tilhr/haystack) · [Page checks](https://github.com/tilhr/haystack/blob/main/scripts/validate_pages.py) · [Workflow](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) |
 
-[Platform architecture](https://tylerrodgers.space/barndoor/) · [Current work](https://tylerrodgers.space/now/)
+Earlier software work includes C++ data structures coursework and a team-built web calculator with its original requirements and wireframes. [Learn-Cpp](https://github.com/tilhr/Learn-Cpp) · [Calculator maintenance PR](https://github.com/tilhr/Tip-Calculator/pull/1) · [Current engineering work](https://tylerrodgers.space/now/)
