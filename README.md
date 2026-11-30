@@ -1,20 +1,18 @@
 # Tyler Rodgers
 
-I work in critical environment operations at a data center in San Antonio. My background includes data center work in Santa Clara and contract IT project management for Transit Systems Engineering and Tri-Valley Ice.
+I’m a critical environment technician working in data center operations in San Antonio.
 
-**Barndoor** is my ongoing independent computer science project. I built the physical server and continue to develop its Linux software stack. I design the service checks, deploy changes, and test recovery on the hardware that runs those services. I limit what the public dashboards expose and keep consequential changes under human review.
+## Barndoor
 
-I enjoy teaching people who are still getting comfortable with computers. I like to start with a task they want to do and let them take the keyboard. Working through the decisions together gives them a chance to ask questions and practice an approach they can use on their own.
+**Barndoor is my ongoing computer science project.** I built the physical server and continue to develop the Linux software stack that runs on it. I use this infrastructure exclusively for my own projects, including my public websites, Discord applications, and monitoring tools.
+
+I design the service checks, deploy changes, and test recovery on the hardware that runs those services. I limit what the public dashboards expose and keep consequential changes under human review.
 
 [Engineering portfolio](https://tylerrodgers.space/) · [Platform architecture](https://tylerrodgers.space/barndoor/) · [Build log](https://tylerrodgers.space/build-log/) · [LinkedIn](https://www.linkedin.com/in/tilhr/)
 
-## Planning for CAD continuity at an Oakland engineering office
-
-As contract IT Project Manager for Transit Systems Engineering, I planned the network and workstation setup for the Oakland office’s transition to on-site work. Engineers needed to run computer-aided design (CAD) software and collaborate on shared projects at the same time. The design requirement was to keep that work moving through a cloud service outage without interrupting the team.
-
 <a name="reliability-decisions-across-a-monitoring-platform"></a>
 
-## Service health and verified recovery
+### Service health and verified recovery
 
 I unified incident reporting across Barndoor’s dashboard, Discord tools, and APIs. Each interface uses the same rule to distinguish active incidents from resolved events. An operator can switch views during an investigation and see the same incident state, with the original events available for review.
 
@@ -24,21 +22,21 @@ At the July 8, 2026 release, **all 15 monitored services passed their health che
 
 <a name="change-management-on-a-shared-public-host"></a>
 
-## Releasing a public site on shared infrastructure
+### Releasing a public site on my infrastructure
 
-I launched a new HTTPS site on Barndoor while the existing sites continued serving traffic through the same Caddy reverse proxy. On July 10, the six launch pages returned HTTP 200, redirects preserved the requested path, and Caddy reloaded its certificates in place.
+I launched a new HTTPS site on Barndoor while my existing sites continued serving traffic through the same Caddy reverse proxy. On July 10, the six launch pages returned HTTP 200, redirects preserved the requested path, and Caddy reloaded its certificates in place.
 
 For an August 16 update to the site’s public identity, I limited the deployment to the website files. Acceptance covered **seven public routes**, canonical redirects, and access restrictions on private paths. Comparing the deployed files with Git established which revision shipped. Requests to the public URLs confirmed what visitors could reach. The release required no DNS changes or service restarts. [July launch and August release records](https://tylerrodgers.space/build-log/)
 
 <a name="human-review-for-ai-assisted-operations"></a>
 
-## Traceable search for engineering decisions
+### Traceable search for engineering decisions
 
 I released **Chronicle v0.1**, an offline tool for finding past engineering decisions and tracing each result to its source. It distinguishes reviewed Git history, observations from the running system, and operator notes. When records disagree, the search result flags the conflict and keeps the underlying evidence visible.
 
 A companion review workflow binds each proposed change to a Git revision and an approved set of files and commands. The August 2 acceptance tests confirmed that it rejected outdated revisions, altered manifests, and actions outside the approved scope. A human reviewer decides which results enter the maintained documentation. [Chronicle design and acceptance tests](https://tylerrodgers.space/build-log/)
 
-## Selected implementations
+### Applications and operator tools
 
 | Project | Implementation and validation |
 | --- | --- |
@@ -47,5 +45,11 @@ A companion review workflow binds each proposed change to a Git revision and an 
 | UPS monitoring | Separated live power readings from power-loss and restoration events so an operator can reconstruct an outage from the event history. |
 | Cross-platform tooling | Standardized status reporting across Bash, Python, Node.js, and PowerShell checks. Validated color and plain-text output in PowerShell 7 and Windows PowerShell 5.1. |
 | Haystack | Built a Discord paper-trading app with separate portfolios and leaderboards for each server. GitHub Actions validates page structure and local links on the public documentation site. [User guide](https://tilhr.github.io/haystack/) · [Repository](https://github.com/tilhr/haystack) · [Page checks](https://github.com/tilhr/haystack/blob/main/scripts/validate_pages.py) · [Workflow](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) |
+
+## Professional background and teaching
+
+My background includes data center work in Santa Clara and contract IT project management for Tri-Valley Ice. At Transit Systems Engineering in Oakland, I planned office infrastructure for engineers who needed to keep collaborating on CAD projects during cloud outages.
+
+I enjoy teaching people who are still getting comfortable with computers. I like to start with a task they want to do and let them take the keyboard. Working through the decisions together gives them a chance to ask questions and practice an approach they can use on their own.
 
 Earlier software work includes C++ data structures coursework and a team-built web calculator with its original requirements and wireframes. [Learn-Cpp](https://github.com/tilhr/Learn-Cpp) · [Calculator maintenance PR](https://github.com/tilhr/Tip-Calculator/pull/1) · [Current engineering work](https://tylerrodgers.space/now/)
