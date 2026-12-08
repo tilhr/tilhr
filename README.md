@@ -37,7 +37,7 @@ At the July 8, 2026 release, **all 15 monitored services passed their health che
 
 <a name="change-management-on-a-shared-public-host"></a>
 
-### Releasing a public site on my infrastructure
+### Verifying a Public Web Release
 
 I launched a new HTTPS site on Barndoor while my existing sites continued serving traffic through the same Caddy reverse proxy. On July 10, the six launch pages returned HTTP 200, redirects preserved the requested path, and Caddy reloaded its certificates in place.
 
