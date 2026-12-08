@@ -1,6 +1,6 @@
 # Tyler Rodgers
 
-I work on critical infrastructure in Texas. Outside work, I build and maintain Barndoor, the Linux server and software stack I use for my own projects. Running both the hardware and software stacks lets me test how failures at one layer show up at another and document what an operator needs to verify before declaring a service recovered.
+Tyler works on critical infrastructure in Texas. Outside work, Tyler builds and maintains Barndoor, a Linux server and software stack for personal projects. Running both the hardware and software stacks makes it possible to trace how failures show up across layers and document what an operator needs to verify before declaring a service recovered.
 
 **Start here:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) · [buprint Sync replay](https://github.com/tilhr/buprint-sync/tree/e9ad988d410a29d71325c5c59c064d6fb2ce1952#try-a-complete-review) · [Haystack user guide](https://tilhr.github.io/haystack/)
 
@@ -17,9 +17,9 @@ I work on critical infrastructure in Texas. Outside work, I build and maintain B
 
 ## Barndoor
 
-**Barndoor is my ongoing computer science project.** I built the physical server and continue to develop the Linux software stack that runs on it. I use this infrastructure exclusively for my own projects, including my public websites, Discord applications, and monitoring tools.
+**Barndoor is an ongoing applied computer science project.** It supports personal websites, Discord applications, and monitoring tools.
 
-I design the service checks, deploy changes, and test recovery on the hardware that runs those services. I limit what the public dashboards expose and keep consequential changes under human review.
+The work spans service checks, deployments, and recovery testing. Public dashboards expose only selected information, and consequential changes stay under human review.
 
 [Barndoor case studies](#service-health-and-verified-recovery) · [Haystack user guide](https://tilhr.github.io/haystack/)
 
@@ -29,9 +29,9 @@ I design the service checks, deploy changes, and test recovery on the hardware t
 
 ### Service health and verified recovery
 
-I unified incident reporting across Barndoor’s dashboard, Discord tools, and APIs. Each interface uses the same rule to distinguish active incidents from resolved events. An operator can switch views during an investigation and see the same incident state, with the original events available for review.
+Unified incident reporting across Barndoor’s dashboard, Discord tools, and APIs. Each interface uses the same rule to distinguish active incidents from resolved events. An operator can switch views during an investigation and see the same incident state, with the original events available for review.
 
-I also made recovery status traceable to three checks. The latest backup must be recent, its integrity check must pass, and a restore drill must succeed. The history retains each drill, so an operator can see exactly which restore supports the current status.
+Recovery status is traceable to three checks. The latest backup must be recent, its integrity check must pass, and a restore drill must succeed. The history retains each drill, so an operator can see exactly which restore supports the current status.
 
 At the July 8, 2026 release, **all 15 monitored services passed their health checks**. The public dashboard and API passed their smoke tests, and the deployed dashboard files matched the reviewed Git revision by hash. [Recovery and monitoring release notes](https://tylerrodgers.space/build-log/)
 
@@ -39,15 +39,15 @@ At the July 8, 2026 release, **all 15 monitored services passed their health che
 
 ### Verifying a Public Web Release
 
-I released a new HTTPS site and verified that its public pages returned the expected responses and that redirects preserved the requested paths.
+Released a new HTTPS site and verified that public pages returned the expected responses and redirects preserved the requested paths.
 
-For a later update, I limited the deployment to website files, compared the deployed files with the reviewed Git revision, and verified seven public routes, canonical redirects, and expected access behavior.
+A later deployment was limited to website files. Verification compared the deployed files with the reviewed Git revision and covered seven public routes, canonical redirects, and expected access behavior.
 
 <a name="human-review-for-ai-assisted-operations"></a>
 
 ### Traceable search for engineering decisions
 
-I released **Chronicle v0.1**, an offline tool for finding past engineering decisions and tracing each result to its source. It distinguishes reviewed Git history, observations from the running system, and operator notes. When records disagree, the search result flags the conflict and keeps the underlying evidence visible.
+**Chronicle v0.1** is an offline tool for finding past engineering decisions and tracing each result to its source. It distinguishes reviewed Git history, observations from the running system, and operator notes. When records disagree, the search result flags the conflict and keeps the underlying evidence visible.
 
 A companion review workflow binds each proposed change to a Git revision and an approved set of files and commands. The August 2 acceptance tests confirmed that it rejected outdated revisions, altered manifests, and actions outside the approved scope. A human reviewer decides which results enter the maintained documentation. [Chronicle design and acceptance tests](https://tylerrodgers.space/build-log/)
 
@@ -55,7 +55,7 @@ A companion review workflow binds each proposed change to a Git revision and an 
 
 | Project | Implementation and validation |
 | --- | --- |
-| Edge monitoring | Applied freshness checks to authenticated Raspberry Pi reports. Tested stale readings, outages, and recovery offline. I also wrote a runbook so another operator can trace a stale reading through the logs, restore reporting, or roll back a change. [Runbook overview](https://tylerrodgers.space/build-log/) |
+| Edge monitoring | Applied freshness checks to authenticated Raspberry Pi reports. Tested stale readings, outages, and recovery offline. Wrote a runbook so another operator can trace a stale reading through the logs, restore reporting, or roll back a change. [Runbook overview](https://tylerrodgers.space/build-log/) |
 | Operator console | Deployed an 800 × 480 Raspberry Pi 5 wallboard for service and power telemetry. Verified touch input on the physical display after reboot and checked the hardware watchdog. |
 | UPS monitoring | Separated live power readings from power-loss and restoration events so an operator can reconstruct an outage from the event history. |
 | Cross-platform tooling | Standardized status reporting across Bash, Python, Node.js, and PowerShell checks. Validated color and plain-text output in PowerShell 7 and Windows PowerShell 5.1. |
@@ -63,8 +63,8 @@ A companion review workflow binds each proposed change to a Git revision and an 
 
 ## Professional background and teaching
 
-My background includes data center work in Santa Clara and contract IT project management for Tri-Valley Ice. At Transit Systems Engineering in Oakland, I planned office infrastructure for engineers who needed to keep collaborating on CAD projects during cloud outages.
+Earlier experience includes data center work in Santa Clara and contract IT project management for Tri-Valley Ice. At Transit Systems Engineering in Oakland, Tyler planned office infrastructure that let engineers keep collaborating on CAD projects during cloud outages.
 
-I enjoy teaching people who are still getting comfortable with computers. I like to start with a task they want to do and let them take the keyboard. Working through the decisions together gives them a chance to ask questions and practice an approach they can use on their own.
+Tyler teaches by starting with a task the learner wants to do and letting them take the keyboard. Working through the decisions together gives them room to ask questions and practice an approach they can use on their own.
 
 Earlier software work includes C++ data structures coursework and a team-built web calculator with its original requirements and wireframes. [Learn-Cpp](https://github.com/tilhr/Learn-Cpp) · [Calculator maintenance PR](https://github.com/tilhr/Tip-Calculator/pull/1) · [Current engineering work](https://tylerrodgers.space/now/)
