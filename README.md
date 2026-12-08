@@ -4,9 +4,9 @@ Independent engineering work in infrastructure reliability, Linux systems, and a
 
 ## Start here
 
-- [**Read Before the Alarm**](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md): Design alerts that leave time to decide, act, and verify. The proposed Haystack experiment has not been run.
-- [**Run the Barndoor recovery demo**](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence): Compare missing, stale, and recent restore evidence. Synthetic example, not a live restore.
-- [**Replay buprint Sync**](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review): Replay a synthetic inventory approval. [Offline tests and source replay passed](https://github.com/tilhr/buprint-sync/actions/runs/48135271678); live Windows Studio capture qualification is pending.
+- **Read:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) explains how to design warnings that leave time to act and verify.
+- **Run:** [Cooling Lab](https://tilhr.github.io/research-and-case-studies/) compares fan controllers under the same simulated heat burst.
+- **Reproduce:** [buprint Sync quickstart](https://github.com/tilhr/buprint-sync#try-a-complete-review) replays a synthetic inventory approval. [Tested revision](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review) · [Passing offline checks](https://github.com/tilhr/buprint-sync/actions/runs/48135271678). Live Windows capture qualification is pending.
 
 ## Barndoor
 
@@ -16,7 +16,7 @@ Barndoor is an independent reliability project. Public examples show how service
 
 ### Service health and verified recovery
 
-A backup alone does not establish recoverability. The demo above evaluates evidence for a restore decision without testing live recovery.
+A backup alone does not establish recoverability. [Run the recovery evidence demo](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence) to compare missing, stale, and recent restore evidence. It’s a synthetic example, not a live restore.
 
 <a name="change-management-on-a-shared-public-host"></a>
 
