@@ -1,6 +1,6 @@
 # Tyler Rodgers
 
-Tyler works on critical infrastructure in Texas. Outside work, Tyler builds Barndoor and publishes independent research on infrastructure reliability and automation.
+Independent engineering work in infrastructure reliability, Linux systems, and automation. Selected projects pair technical claims with runnable examples or published evidence.
 
 **Start here:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) · [buprint Sync replay](https://github.com/tilhr/buprint-sync/tree/e9ad988d410a29d71325c5c59c064d6fb2ce1952#try-a-complete-review) · [Barndoor recovery demo](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence)
 
@@ -36,5 +36,16 @@ The [health-check case in Before the Alarm](https://github.com/tilhr/research-an
 ### Traceable search for engineering decisions
 
 [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) also discusses how conflicting evidence and human approval should constrain automation.
+
+### Legacy contributions
+
+- **Tilhr Technology** — an early developer-community website and web design portfolio.
+- **Æthergen (MintSuite LLC)** — contributed to the concept, gameplay development, and technical direction of a collaborative Unreal Engine virtual-reality game project.
+- **MintSuite landing page** — built the startup’s company landing page as part of its early web development.
+- **West Bay USA** — historical community website for a Clash of Clans clan.
+- **[TM44](https://github.com/tilhr/TM44)** — archived Discord application documentation; the implementation is not published in the repository.
+- **[Tip Calculator](https://github.com/tilhr/Tip-Calculator)** — collaborative JavaScript coursework with original requirements and design artifacts.
+
+Historical projects are not maintained services.
 
 [LinkedIn](https://www.linkedin.com/in/tilhr/)
