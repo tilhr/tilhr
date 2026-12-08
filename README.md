@@ -2,6 +2,19 @@
 
 I work on critical infrastructure in Texas. Outside work, I build and maintain Barndoor, the Linux server and software stack I use for my own projects. Running both the hardware and software stacks lets me test how failures at one layer show up at another and document what an operator needs to verify before declaring a service recovered.
 
+**Start here:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) · [buprint Sync replay](https://github.com/tilhr/buprint-sync/tree/e9ad988d410a29d71325c5c59c064d6fb2ce1952#try-a-complete-review) · [Haystack user guide](https://tilhr.github.io/haystack/)
+
+### Selected work
+
+**Research and Case Studies**  
+**Claim:** An alert is useful only if it leaves time to act and verify. **Evidence:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) ties that idea to operator records and published postmortems. **Limit:** The proposed Haystack experiment has not been run.
+
+**buprint Sync**  
+**Claim:** Imported observations don't change inventory without operator approval. **Evidence:** [Reproducible SQLite replay](https://github.com/tilhr/buprint-sync/tree/e9ad988d410a29d71325c5c59c064d6fb2ce1952#try-a-complete-review). **Limit:** Live Windows qualification of the public build is pending.
+
+**Haystack**  
+**Claim:** A Discord app for simulated trading, with no real orders. **Evidence:** [User guide](https://tilhr.github.io/haystack/) and [public documentation and site checks](https://github.com/tilhr/haystack). **Limit:** The public repository doesn't include the application backend.
+
 ## Barndoor
 
 **Barndoor is my ongoing computer science project.** I built the physical server and continue to develop the Linux software stack that runs on it. I use this infrastructure exclusively for my own projects, including my public websites, Discord applications, and monitoring tools.
