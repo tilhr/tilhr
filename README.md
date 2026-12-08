@@ -4,6 +4,8 @@ Independent engineering work in infrastructure reliability, Linux systems, and a
 
 ## Start here
 
+- **Browse:** [Research index](https://github.com/tilhr/research-and-case-studies#published-research) — five working drafts and evidence boundaries.
+
 - **Read:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) explains how to design warnings that leave time to act and verify.
 - **Run:** [Reliability Simulation Labs](#reliability-simulation-labs) offers four interactive experiments.
 - **Reproduce:** [buprint Sync quickstart](https://github.com/tilhr/buprint-sync#try-a-complete-review) replays a synthetic inventory approval. [Tested revision](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review) · [Passing offline checks](https://github.com/tilhr/buprint-sync/actions/runs/48135271678). Live Windows capture qualification is pending.
