@@ -2,18 +2,11 @@
 
 Independent engineering work in infrastructure reliability, Linux systems, and automation. Selected projects pair technical claims with runnable examples or published evidence.
 
-**Start here:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) · [buprint Sync replay](https://github.com/tilhr/buprint-sync/tree/e9ad988d410a29d71325c5c59c064d6fb2ce1952#try-a-complete-review) · [Barndoor recovery demo](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence)
+## Start here
 
-### Selected work
-
-**Research and Case Studies**  
-**Claim:** An alert is useful only if it leaves time to act and verify. **Evidence:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) explains how to reason about that time. **Limit:** The proposed Haystack experiment has not been run.
-
-**buprint Sync**  
-**Claim:** Imported observations don't change inventory without operator approval. **Evidence:** [Reproducible SQLite replay](https://github.com/tilhr/buprint-sync/tree/e9ad988d410a29d71325c5c59c064d6fb2ce1952#try-a-complete-review). **Limit:** Live Windows qualification of the public build is pending.
-
-**Haystack**  
-**Claim:** A Discord app for simulated trading, with no real orders. **Evidence:** [User guide](https://tilhr.github.io/haystack/) and [documentation checks](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml). **Limit:** The public repository doesn't include the application backend.
+- [**Read Before the Alarm**](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md): Design alerts that leave time to decide, act, and verify. The proposed Haystack experiment has not been run.
+- [**Run the Barndoor recovery demo**](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence): Compare missing, stale, and recent restore evidence. Synthetic example, not a live restore.
+- [**Replay buprint Sync**](https://github.com/tilhr/buprint-sync/tree/e9ad988d410a29d71325c5c59c064d6fb2ce1952#try-a-complete-review): See how an operator approves an inventory change. Live Windows qualification is pending.
 
 ## Barndoor
 
@@ -23,7 +16,7 @@ Barndoor is an independent reliability project. Public examples show how service
 
 ### Service health and verified recovery
 
-**Claim:** Recovery should not be declared on the strength of a backup alone. **Evidence:** [Run the synthetic recovery example](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence) to see fresh, stale, and missing restore evidence handled differently. **Limit:** The example tests a decision rule with invented records; it does not test recovery on the live system.
+A backup alone does not establish recoverability. The demo above evaluates evidence for a restore decision without testing live recovery.
 
 <a name="change-management-on-a-shared-public-host"></a>
 
@@ -36,6 +29,10 @@ The [health-check case in Before the Alarm](https://github.com/tilhr/research-an
 ### Traceable search for engineering decisions
 
 [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) also discusses how conflicting evidence and human approval should constrain automation.
+
+## Other work
+
+**Haystack** is a Discord app for simulated trading. The [user guide](https://tilhr.github.io/haystack/) and [documentation checks](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) are public; the backend is not.
 
 ### Legacy contributions
 
