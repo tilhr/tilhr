@@ -6,7 +6,7 @@ Independent engineering work in infrastructure reliability, Linux systems, and a
 
 - [**Read Before the Alarm**](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md): Design alerts that leave time to decide, act, and verify. The proposed Haystack experiment has not been run.
 - [**Run the Barndoor recovery demo**](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence): Compare missing, stale, and recent restore evidence. Synthetic example, not a live restore.
-- [**Replay buprint Sync**](https://github.com/tilhr/buprint-sync/tree/e9ad988d410a29d71325c5c59c064d6fb2ce1952#try-a-complete-review): See how an operator approves an inventory change. Live Windows qualification is pending.
+- [**Replay buprint Sync**](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review): Replay a synthetic inventory approval. [Offline tests and source replay passed](https://github.com/tilhr/buprint-sync/actions/runs/48135271678); live Windows Studio capture qualification is pending.
 
 ## Barndoor
 
