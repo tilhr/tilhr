@@ -39,9 +39,9 @@ At the July 8, 2026 release, **all 15 monitored services passed their health che
 
 ### Verifying a Public Web Release
 
-I launched a new HTTPS site on Barndoor while my existing sites continued serving traffic through the same Caddy reverse proxy. On July 10, the six launch pages returned HTTP 200, redirects preserved the requested path, and Caddy reloaded its certificates in place.
+I released a new HTTPS site and verified that its public pages returned the expected responses and that redirects preserved the requested paths.
 
-For an August 16 update to the site’s public identity, I limited the deployment to the website files. Acceptance covered **seven public routes**, canonical redirects, and access restrictions on private paths. Comparing the deployed files with Git established which revision shipped. Requests to the public URLs confirmed what visitors could reach. The release required no DNS changes or service restarts. [July launch and August release records](https://tylerrodgers.space/build-log/)
+For a later update, I limited the deployment to website files, compared the deployed files with the reviewed Git revision, and verified seven public routes, canonical redirects, and expected access behavior.
 
 <a name="human-review-for-ai-assisted-operations"></a>
 
