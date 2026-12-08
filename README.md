@@ -1,6 +1,4 @@
-# Tyler Rodgers
-
-I’m a critical environment technician working in data center operations in San Antonio.
+# Tyler RodgersI work on critical infrastructure in Texas. Outside work, I build and maintain Barndoor, the Linux server and software stack I use for my own projects. Running both the hardware and software stacks lets me test how failures at one layer show up at another and document what an operator needs to verify before declaring a service recovered.
 
 ## Barndoor
 
