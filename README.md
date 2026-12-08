@@ -5,8 +5,17 @@ Independent engineering work in infrastructure reliability, Linux systems, and a
 ## Start here
 
 - **Read:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) explains how to design warnings that leave time to act and verify.
-- **Run:** [Cooling Lab](https://tilhr.github.io/research-and-case-studies/) compares fan controllers under the same simulated heat burst.
+- **Run:** [Reliability Simulation Labs](#reliability-simulation-labs) offers four interactive experiments.
 - **Reproduce:** [buprint Sync quickstart](https://github.com/tilhr/buprint-sync#try-a-complete-review) replays a synthetic inventory approval. [Tested revision](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review) · [Passing offline checks](https://github.com/tilhr/buprint-sync/actions/runs/48135271678). Live Windows capture qualification is pending.
+
+## Reliability Simulation Labs
+
+[Open the lab gallery](https://tilhr.github.io/research-and-case-studies/labs/). All four experiments use synthetic scenarios.
+
+- [Cooling Lab](https://tilhr.github.io/research-and-case-studies/cooling-lab/): Compare fan controllers during a fictional heat burst.
+- [Redundancy on Paper](https://tilhr.github.io/research-and-case-studies/labs/redundancy-on-paper.html): Rewire a rack and replay a power-feed failure.
+- [The Clock Is Lying](https://tilhr.github.io/research-and-case-studies/labs/the-clock-is-lying.html): Align clocks and judge which event orderings the evidence supports.
+- [Finish by Dawn](https://tilhr.github.io/research-and-case-studies/labs/finish-by-dawn.html): Compare schedulers under the same changing power cap.
 
 ## Barndoor
 
