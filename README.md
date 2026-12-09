@@ -27,7 +27,7 @@ Barndoor is an independent infrastructure reliability project. Its public case s
 
 ## Other work
 
-**Haystack** is a Discord app for simulated trading. The [user guide](https://tilhr.github.io/haystack/) and [documentation checks](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) are public; the backend is not.
+**Haystack** is a Discord app for simulated trading. The [user guide](https://tilhr.github.io/haystack/) and [documentation checks](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) are public; the backend is preserved.
 
 ### Legacy contributions
 
