@@ -9,47 +9,21 @@
 
 # Tyler Rodgers
 
-Independent engineering work in infrastructure reliability, Linux systems, and automation. Selected projects pair technical claims with runnable examples or published evidence.
+Independent research and engineering on infrastructure reliability, Linux systems, and automation. The work asks practical questions: What should trigger an alert? How can a release be verified? What evidence is enough to declare recovery?
 
 ## Start here
 
-- [**Browse research**](https://tilhr.github.io/research-and-case-studies/overview/): Five working papers with evidence and limitations.
-- [**Run Engineering Challenges**](https://tilhr.github.io/research-and-case-studies/labs/): Four interactive simulations using synthetic scenarios.
-- [**Reproduce an offline test**](https://github.com/tilhr/buprint-sync#try-a-complete-review): Replay a synthetic inventory approval. Live Windows capture qualification is pending.
-  - [Tested revision](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review) · [Passing offline checks](https://github.com/tilhr/buprint-sync/actions/runs/48135271678).
-
-<a name="reliability-simulation-labs"></a>
-
-## Engineering Challenges
-
-[Open the lab gallery](https://tilhr.github.io/research-and-case-studies/labs/). All four experiments use synthetic scenarios.
-
-- [Cooling Lab](https://tilhr.github.io/research-and-case-studies/cooling-lab/): Compare fan controllers during a fictional heat burst.
-- [Redundancy on Paper](https://tilhr.github.io/research-and-case-studies/labs/redundancy-on-paper.html): Rewire a rack and replay a power-feed failure.
-- [The Clock Is Lying](https://tilhr.github.io/research-and-case-studies/labs/the-clock-is-lying.html): Align clocks and judge which event orderings the evidence supports.
-- [Finish by Dawn](https://tilhr.github.io/research-and-case-studies/labs/finish-by-dawn.html): Compare schedulers under the same changing power cap.
+- [Browse research](https://tilhr.github.io/research-and-case-studies/overview/): Read working papers with evidence and limitations alongside each finding.
+- <a name="reliability-simulation-labs"></a><a name="engineering-challenges"></a>[Run an engineering challenge](https://tilhr.github.io/research-and-case-studies/labs/): Try four interactive simulations built around synthetic scenarios.
+- [Reproduce an offline test](https://github.com/tilhr/buprint-sync#try-a-complete-review): Replay a buprint Sync inventory approval using sample data. See the [tested revision](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review) and [passing checks](https://github.com/tilhr/buprint-sync/actions/runs/48135271678). Live Windows capture validation is still pending.
 
 ## Barndoor
 
-Barndoor is an independent reliability project. Public examples show how service health is checked, how releases are verified, and what evidence is required before declaring recovery.
+Barndoor is an independent infrastructure reliability project. Its public case studies focus on three decisions:
 
-<a name="reliability-decisions-across-a-monitoring-platform"></a>
-
-### Service health and verified recovery
-
-A backup alone does not establish recoverability. [Run the recovery evidence demo](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence) to compare missing, stale, and recent restore evidence. It’s a synthetic example, not a live restore.
-
-<a name="change-management-on-a-shared-public-host"></a>
-
-### Verifying a Public Web Release
-
-The [health-check case in Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) explains why checking what visitors receive and verifying the exact deployment revision answer different questions.
-
-<a name="human-review-for-ai-assisted-operations"></a>
-
-### Traceable search for engineering decisions
-
-[Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) also discusses how conflicting evidence and human approval should constrain automation.
+- <a name="reliability-decisions-across-a-monitoring-platform"></a><a name="service-health-and-verified-recovery"></a>**When to trust a backup.** [Run the recovery evidence demo](https://github.com/tilhr/research-and-case-studies#runnable-example-recovery-evidence) to see how missing, stale, or recent restore evidence changes a recovery decision. The demo uses synthetic data.
+- <a name="change-management-on-a-shared-public-host"></a><a name="verifying-a-public-web-release"></a>**What to verify after a release.** [Read the release verification case](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md#4-three-decisions-from-barndoor) to see why checking what visitors receive and confirming the deployed revision are separate tests.
+- <a name="human-review-for-ai-assisted-operations"></a><a name="traceable-search-for-engineering-decisions"></a>**When automation should stop.** [Read the automation case](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md#5-when-ai-joins-the-control-loop) for a rule operators can test: hold a proposed action when evidence is stale, the revision doesn’t match, or the action falls outside the approved scope.
 
 ## Other work
 
