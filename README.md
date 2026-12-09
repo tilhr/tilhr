@@ -1,9 +1,11 @@
+<!-- provenloom-banner:start -->
 <picture>
-  <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/profile/terrain-signal-compact-dark.svg">
-  <source media="(max-width: 720px)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/profile/terrain-signal-compact-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/profile/terrain-signal-wide-dark.svg">
-  <img alt="Provenloom. Reliable systems, tested in practice." src="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/profile/terrain-signal-wide-light.svg">
+  <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/readme-banner/v2/terrain-signal/compact-dark.svg">
+  <source media="(max-width: 720px)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/readme-banner/v2/terrain-signal/compact-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/readme-banner/v2/terrain-signal/wide-dark.svg">
+  <img width="100%" alt="Provenloom decorative banner." src="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/readme-banner/v2/terrain-signal/wide-light.svg">
 </picture>
+<!-- provenloom-banner:end -->
 
 # Tyler Rodgers
 
