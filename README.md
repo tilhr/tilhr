@@ -4,14 +4,14 @@ Independent engineering work in infrastructure reliability, Linux systems, and a
 
 ## Start here
 
-- **Browse:** [Research index](https://github.com/tilhr/research-and-case-studies#published-research) — five working drafts and evidence boundaries.
-
-- **Read:** [Before the Alarm](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md) explains how to design warnings that leave time to act and verify.
-- **Run:** [Reliability Simulation Labs](https://tilhr.github.io/research-and-case-studies/labs/) offers four interactive experiments.
-- **Reproduce:** [buprint Sync quickstart](https://github.com/tilhr/buprint-sync#try-a-complete-review) replays a synthetic inventory approval. Live Windows capture qualification is pending.
+- [**Browse research**](https://tilhr.github.io/research-and-case-studies/overview/): Five working papers with evidence and limitations.
+- [**Run Engineering Challenges**](https://tilhr.github.io/research-and-case-studies/labs/): Four interactive simulations using synthetic scenarios.
+- [**Reproduce an offline test**](https://github.com/tilhr/buprint-sync#try-a-complete-review): Replay a synthetic inventory approval. Live Windows capture qualification is pending.
   - [Tested revision](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review) · [Passing offline checks](https://github.com/tilhr/buprint-sync/actions/runs/48135271678).
 
-## Reliability Simulation Labs
+<a name="reliability-simulation-labs"></a>
+
+## Engineering Challenges
 
 [Open the lab gallery](https://tilhr.github.io/research-and-case-studies/labs/). All four experiments use synthetic scenarios.
 
