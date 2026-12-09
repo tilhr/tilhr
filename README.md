@@ -1,3 +1,10 @@
+<picture>
+  <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/profile/terrain-signal-compact-dark.svg">
+  <source media="(max-width: 720px)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/profile/terrain-signal-compact-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/profile/terrain-signal-wide-dark.svg">
+  <img alt="Provenloom. Reliable systems, tested in practice." src="https://raw.githubusercontent.com/tilhr/tilhr/main/assets/profile/terrain-signal-wide-light.svg">
+</picture>
+
 # Tyler Rodgers
 
 Independent engineering work in infrastructure reliability, Linux systems, and automation. Selected projects pair technical claims with runnable examples or published evidence.
