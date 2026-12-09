@@ -14,7 +14,7 @@ Independent research and engineering on infrastructure reliability, Linux system
 ## Start here
 
 - [Browse research](https://tilhr.github.io/research-and-case-studies/overview/): Read working papers with evidence and limitations alongside each finding.
-- <a name="reliability-simulation-labs"></a><a name="engineering-challenges"></a>[Run an engineering challenge](https://tilhr.github.io/research-and-case-studies/labs/): Try four interactive simulations built around synthetic scenarios.
+- <a name="reliability-simulation-labs"></a><a name="engineering-challenges"></a>[Run an engineering challenge](https://tilhr.github.io/research-and-case-studies/labs/): Try interactive labs built around fictional scenarios.
 - [Reproduce an offline test](https://github.com/tilhr/buprint-sync#try-a-complete-review): Replay a buprint Sync inventory approval using sample data. See the [tested revision](https://github.com/tilhr/buprint-sync/tree/31825eca617fde762709844ec392d182e568914c#try-a-complete-review) and [passing checks](https://github.com/tilhr/buprint-sync/actions/runs/48135271678). Live Windows capture validation is still pending.
 
 ## Barndoor
