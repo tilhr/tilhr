@@ -27,6 +27,8 @@ Barndoor is an independent infrastructure reliability project. Its public case s
 
 ## Other work
 
+**[Glyphburn](https://github.com/tilhr/glyphburn)** is a browser typing arcade with a sci-fi cockpit. Type incoming words to intercept hazards and fly through 30 destinations.
+
 **Haystack** is a Discord app for simulated trading. The [user guide](https://tilhr.github.io/haystack/) and [documentation checks](https://github.com/tilhr/haystack/blob/main/.github/workflows/validate.yml) are public. Implementation and operational details are not published.
 
 ### Legacy contributions
