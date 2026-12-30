@@ -25,6 +25,8 @@ Barndoor is an independent infrastructure reliability project. Its public case s
 - <a name="change-management-on-a-shared-public-host"></a><a name="verifying-a-public-web-release"></a>**What to verify after a release.** [Read the release verification case](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md#4-three-decisions-from-barndoor) to see why checking what visitors receive and confirming the deployed revision are separate tests.
 - <a name="human-review-for-ai-assisted-operations"></a><a name="traceable-search-for-engineering-decisions"></a>**When automation should stop.** [Read the automation case](https://github.com/tilhr/research-and-case-studies/blob/main/before-the-alarm.md#5-when-ai-joins-the-control-loop) for a rule operators can test: hold a proposed action when evidence is stale, the revision doesn’t match, or the action falls outside the approved scope.
 
+**[TX-01](https://github.com/tilhr/tx-01)** is a compact edge-infrastructure rack with independent ESP32 instrumentation, modular 3D-printable fabrication, and evidence-driven commissioning. The portable telemetry prototype has passed host-side tests; physical hardware qualification is pending.
+
 ## Other work
 
 **[Glyphburn](https://github.com/tilhr/glyphburn)** is a browser typing arcade with a sci-fi cockpit. Type incoming words to intercept hazards and fly through 30 destinations.
